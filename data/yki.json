@@ -1031,6 +1031,7 @@
  "speaking": [
   {
    "id": "s1",
+   "frame": "Minun nimeni on ___. Olen kotoisin ___-sta / -stä. Nyt asun ___-ssa / -ssä. Opiskelen / Työskentelen ___. Puhun ___-a, ___-a ja vähän suomea.",
    "fi": "Kerro itsestäsi.",
    "en": "Tell about yourself.",
    "hints": [
@@ -1044,6 +1045,7 @@
   },
   {
    "id": "s2",
+   "frame": "Minulla on ___ ja ___. Äitini / Isäni on ___. Perheeni asuu ___-ssa / -ssä. Soitan heille ___.",
    "fi": "Kerro perheestäsi.",
    "en": "Tell about your family.",
    "hints": [
@@ -1056,6 +1058,7 @@
   },
   {
    "id": "s3",
+   "frame": "Herään kello ___. Aamulla syön ___ ja menen ___-lla / -llä ___-un. Iltapäivällä ___. Illalla ___. Menen nukkumaan kello ___.",
    "fi": "Millainen tavallinen päiväsi on?",
    "en": "What is your normal day like?",
    "hints": [
@@ -1067,6 +1070,7 @@
   },
   {
    "id": "s4",
+   "frame": "Vapaa-ajalla ___ ja ___. Joskus ___. Pidän myös ___-sta / -stä. Viikonloppuna ___.",
    "fi": "Mitä teet vapaa-ajalla?",
    "en": "What do you do in your free time?",
    "hints": [
@@ -1078,6 +1082,7 @@
   },
   {
    "id": "s5",
+   "frame": "Tänään on ___ ja ___. Lämpötila on ___ astetta. Sataa / Ei sada, mutta ___. Pidän enemmän ___-sta / -stä, koska ___.",
    "fi": "Millainen sää tänään on?",
    "en": "What is the weather like today?",
    "hints": [
@@ -1090,6 +1095,7 @@
   },
   {
    "id": "s6",
+   "frame": "Lempiruokani on ___. Pidän siitä, koska se on ___. Syön sitä ___. Suomalaisista ruoista pidän ___-sta / -stä.",
    "fi": "Mikä on lempiruokasi?",
    "en": "What is your favourite food?",
    "hints": [
@@ -1102,6 +1108,7 @@
   },
   {
    "id": "s7",
+   "frame": "Hei! Saisinko ___ ja ___? Paljonko se maksaa? Selvä. Maksan ___-lla / -llä. Kiitos ja hyvää päivänjatkoa!",
    "fi": "Olet kahvilassa. Tilaa kahvi ja pulla, kysy hinta ja maksa.",
    "en": "Role play: order coffee and a bun in a café, ask the price and pay.",
    "hints": [
@@ -1114,6 +1121,7 @@
   },
   {
    "id": "s8",
+   "frame": "Anteeksi, missä ___ on? Onko se kaukana? Voiko sinne kävellä, vai pitääkö mennä ___-lla / -llä? Kiitos paljon!",
    "fi": "Kysy tietä rautatieasemalle.",
    "en": "Role play: ask the way to the railway station.",
    "hints": [
@@ -1126,6 +1134,7 @@
   },
   {
    "id": "s9",
+   "frame": "Anteeksi, paljonko tämä ___ maksaa? Onko tätä ___-mpana? Voinko sovittaa sitä? Missä ___ on?",
    "fi": "Olet vaatekaupassa. Kysy hintaa ja pyydä isompaa kokoa.",
    "en": "Role play: in a clothes shop, ask the price and ask for a bigger size.",
    "hints": [
@@ -1138,6 +1147,7 @@
   },
   {
    "id": "s10",
+   "frame": "Hyvää päivää. Haluaisin varata ajan ___-lle. Minulla on ___ ja ___. Onko ___ vapaata aikaa? Se sopii. Nimeni on ___.",
    "fi": "Soita terveysasemalle ja varaa aika lääkärille.",
    "en": "Role play: call the health centre and book a doctor's appointment.",
    "hints": [
@@ -1151,6 +1161,7 @@
   },
   {
    "id": "s11",
+   "frame": "Ensi viikonloppuna menen ___-n kanssa ___-lle / -han. Lauantaina ___. Sunnuntaina ___. Palaan kotiin ___-lla / -llä.",
    "fi": "Mitä aiot tehdä ensi viikonloppuna?",
    "en": "What are you going to do next weekend?",
    "hints": [
@@ -1163,6 +1174,7 @@
   },
   {
    "id": "s12",
+   "frame": "Asun ___-ssa / -ssä ___-ssa / -ssä. Asunnossa on ___, ___ ja ___. Pidän kodistani, koska se on ___. Lähellä on ___.",
    "fi": "Kerro kodistasi.",
    "en": "Tell about your home.",
    "hints": [
@@ -1175,6 +1187,7 @@
   },
   {
    "id": "s13",
+   "frame": "Viime viikonloppuna kävin ___ ja ___. Lauantaina ___. Sunnuntaina olin ___ ja ___. Se oli ___ viikonloppu.",
    "fi": "Mitä teit viime viikonloppuna?",
    "en": "What did you do last weekend? (past tense)",
    "hints": [
@@ -1186,6 +1199,7 @@
   },
   {
    "id": "s14",
+   "frame": "Suomessa pidän ___-sta / -stä ja ___-sta / -stä. Täällä on ___. En pidä ___-sta / -stä. Suomi on kuitenkin ___.",
    "fi": "Mistä pidät Suomessa? Mistä et pidä?",
    "en": "What do you like in Finland? What don't you like?",
    "hints": [

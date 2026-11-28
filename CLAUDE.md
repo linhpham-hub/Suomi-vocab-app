@@ -79,6 +79,16 @@ questions]), Oral test (26 questions), Progress
   Installs as its own home-screen app: `manifest-yki.webmanifest` (id and
   scope `./yki.html`, short_name "YKI", icons `icons/yki-*.png`) separate from
   the main manifest; yki.js registers the same sw.js.
+  Cross-device sync (2026-11-04): same name + PIN account as the vocab app,
+  stored in `accounts.yki` via `yki_pull` / `yki_push` (setup.sql, PIN checked
+  server-side, never touches `srs`). Merge is additive (history keyed by
+  t|skill|id, levels by t, milestone ticks OR-ed). Auto-sync on open, 2.5 s
+  after each save and when the page is hidden. Speaking prompts have a
+  `frame` (fill-the-gaps hint paragraph) in data/yki.json.
+- **Oral test sync (2026-11-28):** answers + ⭐ hard marks sync for PIN-linked
+  learners via `accounts.oral` / `oral_pull` / `oral_push` (setup.sql). Per-
+  question timestamps `au` / `hu` in finVocabOral.v1; newer wins. Runs inside
+  linkAccount/syncAccount and 2 s after each edit (`scheduleOralSync`).
 - **Adjectives:** `adjectivePairs` in topics.json is Chloe's required list, in
   her order (shown as "Must-know opposites"); `adjectiveMore` are extras.
 - **Dashboard "Everyone using the app":** the app upserts its `progress` row

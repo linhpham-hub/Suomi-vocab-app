@@ -218,3 +218,111 @@ as $$
   select exists (select 1 from app_secrets where key = 'dashboard_passphrase' and value = p_passphrase);
 $$;
 grant execute on function dashboard_check(text) to anon;
+
+-- ---------------------------------------------------------------------------
+-- YKI practice sync (added 2026-11-04). Owner's YKI page (yki.html) saves its
+-- practice history under the SAME name + PIN account as the vocabulary app.
+-- Separate column so it never touches word progress. Safe to re-run.
+-- ---------------------------------------------------------------------------
+alter table accounts add column if not exists yki jsonb not null default '{}'::jsonb;
+
+create or replace function yki_pull(p_username text, p_pin text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  status text := account_check(p_username, p_pin);
+  rec accounts%rowtype;
+begin
+  if status <> 'ok' then
+    return jsonb_build_object('status', status);
+  end if;
+  select * into rec from accounts where username = lower(trim(p_username));
+  return jsonb_build_object('status', 'ok', 'display_name', rec.display_name, 'yki', rec.yki);
+end;
+$$;
+
+-- Saves YKI data; creates the account the first time (empty word progress).
+create or replace function yki_push(p_username text, p_pin text, p_yki jsonb)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  u text := lower(trim(coalesce(p_username, '')));
+  status text := account_check(p_username, p_pin);
+begin
+  if p_yki is null or jsonb_typeof(p_yki) <> 'object' or pg_column_size(p_yki) > 300000 then
+    return jsonb_build_object('status', 'invalid');
+  end if;
+  if status = 'not_found' then
+    insert into accounts (username, display_name, pin_hash, yki)
+    values (u, left(trim(p_username), 40), crypt(p_pin, gen_salt('bf')), p_yki)
+    on conflict (username) do nothing;
+    return jsonb_build_object('status', 'created');
+  end if;
+  if status <> 'ok' then
+    return jsonb_build_object('status', status);
+  end if;
+  update accounts set yki = p_yki, updated_at = now() where username = u;
+  return jsonb_build_object('status', 'ok');
+end;
+$$;
+
+revoke all on function yki_pull(text, text) from public;
+revoke all on function yki_push(text, text, jsonb) from public;
+grant execute on function yki_pull(text, text) to anon;
+grant execute on function yki_push(text, text, jsonb) to anon;
+
+-- ---------------------------------------------------------------------------
+-- Oral test answers sync (added 2026-11-28). The Oral test tab's own answers
+-- and hard marks, under the same name + PIN account. Separate column; safe to
+-- re-run. Accounts are created by account_push, so oral_push never creates one.
+-- ---------------------------------------------------------------------------
+alter table accounts add column if not exists oral jsonb not null default '{}'::jsonb;
+
+create or replace function oral_pull(p_username text, p_pin text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  status text := account_check(p_username, p_pin);
+  rec accounts%rowtype;
+begin
+  if status <> 'ok' then
+    return jsonb_build_object('status', status);
+  end if;
+  select * into rec from accounts where username = lower(trim(p_username));
+  return jsonb_build_object('status', 'ok', 'oral', rec.oral);
+end;
+$$;
+
+create or replace function oral_push(p_username text, p_pin text, p_oral jsonb)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  status text := account_check(p_username, p_pin);
+begin
+  if p_oral is null or jsonb_typeof(p_oral) <> 'object' or pg_column_size(p_oral) > 200000 then
+    return jsonb_build_object('status', 'invalid');
+  end if;
+  if status <> 'ok' then
+    return jsonb_build_object('status', status);
+  end if;
+  update accounts set oral = p_oral, updated_at = now() where username = lower(trim(p_username));
+  return jsonb_build_object('status', 'ok');
+end;
+$$;
+
+revoke all on function oral_pull(text, text) from public;
+revoke all on function oral_push(text, text, jsonb) from public;
+grant execute on function oral_pull(text, text) to anon;
+grant execute on function oral_push(text, text, jsonb) to anon;

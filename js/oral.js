@@ -1,19 +1,22 @@
 // Oral test tab: the teacher's list of basic questions. The teacher picks 5
 // at random in the test, so there's a "random 5" drill, and learners can write
-// and save their own answers (stored on this device).
+// and save their own answers. Answers + hard marks sync across devices for
+// learners linked with name + PIN (see syncOral in sync.js).
 
-const ORAL_KEY = "finVocabOral.v1"; // { answers: {id: text}, hard: {id: true} }
+const ORAL_KEY = "finVocabOral.v1"; // { answers: {id: text}, hard: {id: true}, au: {id: ms}, hu: {id: ms} }
 const oralState = { drill: null, showSpoken: true, showEnglish: true };
 
 function loadOral() {
   try {
-    return { answers: {}, hard: {}, ...(JSON.parse(localStorage.getItem(ORAL_KEY)) || {}) };
+    return { answers: {}, hard: {}, au: {}, hu: {}, ...(JSON.parse(localStorage.getItem(ORAL_KEY)) || {}) };
   } catch {
-    return { answers: {}, hard: {} };
+    return { answers: {}, hard: {}, au: {}, hu: {} };
   }
 }
-function saveOral(data) {
+// sync = false is used by the sync code itself (no echo push).
+function saveOral(data, sync = true) {
   try { localStorage.setItem(ORAL_KEY, JSON.stringify(data)); } catch {}
+  if (sync && typeof scheduleOralSync === "function") scheduleOralSync();
 }
 
 function renderOral() {
@@ -59,7 +62,7 @@ function oralCard(q, data, { drill = false } = {}) {
     );
   });
 
-  const ta = el("textarea", { class: "oral-mine", rows: "2", maxlength: "400", placeholder: "Write your own answer here (saved on this device)…" });
+  const ta = el("textarea", { class: "oral-mine", rows: "2", maxlength: "400", placeholder: "Write your own answer here…" });
   ta.value = myAnswer;
   let t;
   ta.addEventListener("input", () => {
@@ -67,6 +70,7 @@ function oralCard(q, data, { drill = false } = {}) {
     t = setTimeout(() => {
       const d = loadOral();
       d.answers[q.id] = ta.value;
+      d.au[q.id] = Date.now();
       saveOral(d);
     }, 300);
   });
@@ -87,6 +91,7 @@ function oralCard(q, data, { drill = false } = {}) {
       e.stopPropagation();
       const d = loadOral();
       d.hard[q.id] = !d.hard[q.id];
+      d.hu[q.id] = Date.now();
       saveOral(d);
       star.textContent = d.hard[q.id] ? "⭐" : "☆";
       star.classList.toggle("star-btn--on", !!d.hard[q.id]);

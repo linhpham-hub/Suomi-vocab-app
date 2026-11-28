@@ -86,3 +86,12 @@ body.yki-page { background: var(--bg); }
 .yki-past { opacity: 0.55; text-decoration: line-through; }
 
 .yki-practice:empty { display: none; }
+
+.yki-sync-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.yki-sync-form .primary-btn { grid-column: 1 / -1; }
+.yki-input { border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 10px 12px; font: inherit; min-width: 0; }
+.yki-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.yki-sync-status { margin: 0; }
+.yki-nudge { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border: 2px dashed var(--border); box-shadow: none; }
+.yki-nudge p { margin: 0; flex: 1 1 180px; }
+.yki-frame-text { margin: 8px 0 4px; font-size: 1.02rem; line-height: 1.7; }

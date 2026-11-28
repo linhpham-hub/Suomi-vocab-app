@@ -32,7 +32,145 @@ function loadStore() {
 }
 function saveStore() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(Y.store)); } catch {}
+  scheduleCloudSync();
 }
+
+// ---------- cloud sync: same name + PIN account as the vocabulary app ----------
+// Data goes to accounts.yki through yki_pull / yki_push (setup.sql), which
+// check the PIN on the server. Merging is additive, so two devices never
+// overwrite each other's practice.
+
+const YKI_ACCT_KEY = "finYki.account.v1";
+const VOCAB_ACCT_KEY = "finVocabAccount.v1"; // the main app's linked account, if any
+let syncTimer = null;
+let syncBusy = false;
+
+function ykiAccount() {
+  try { return JSON.parse(localStorage.getItem(YKI_ACCT_KEY)) || null; } catch { return null; }
+}
+function setYkiAccount(a) {
+  try { a ? localStorage.setItem(YKI_ACCT_KEY, JSON.stringify(a)) : localStorage.removeItem(YKI_ACCT_KEY); } catch {}
+}
+function vocabAccount() {
+  try { return JSON.parse(localStorage.getItem(VOCAB_ACCT_KEY)) || null; } catch { return null; }
+}
+async function ykiRpc(fn, args) {
+  const c = window.APP_CONFIG;
+  const res = await fetch(`${c.SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", apikey: c.SUPABASE_ANON_KEY, Authorization: `Bearer ${c.SUPABASE_ANON_KEY}` },
+    body: JSON.stringify(args),
+  });
+  if (res.status === 404) throw new Error("setup");
+  if (!res.ok) throw new Error("http " + res.status);
+  return res.json();
+}
+
+// Union of two stores: every practice result and level test is kept once.
+function mergeStores(a, b) {
+  const key = (h) => `${h.t}|${h.skill}|${h.id}`;
+  const hist = new Map();
+  [...(a.history || []), ...(b.history || [])].forEach((h) => hist.set(key(h), h));
+  const levels = new Map();
+  [...(a.levels || []), ...(b.levels || [])].forEach((l) => levels.set(l.t, l));
+  const checks = { ...(b.checks || {}) };
+  Object.entries(a.checks || {}).forEach(([k, v]) => { checks[k] = !!(v || checks[k]); });
+  const drafts = { ...(b.drafts || {}) };
+  Object.entries(a.drafts || {}).forEach(([k, v]) => { if (v && v.trim()) drafts[k] = v; });
+  return {
+    history: [...hist.values()].sort((x, y) => x.t - y.t).slice(-500),
+    levels: [...levels.values()].sort((x, y) => x.t - y.t).slice(-50),
+    checks, drafts,
+  };
+}
+
+const SYNC_MESSAGES = {
+  wrong_pin: "That name is already used with a different PIN. Use the same name + PIN as in the vocabulary app.",
+  locked: "Too many wrong PINs. Wait 15 minutes and try again.",
+  invalid: "Use a name and a 4-digit PIN (numbers only).",
+  setup: "One step left: run the new YKI part of supabase/setup.sql in Supabase → SQL Editor.",
+  offline: "Couldn't reach the server. Your practice is still saved on this device.",
+};
+
+// Pull, merge, push. Returns { ok, status, added }.
+async function cloudSync(acct = ykiAccount()) {
+  if (!acct || !configured()) return { ok: false, status: "none" };
+  if (syncBusy) return { ok: false, status: "busy" };
+  syncBusy = true;
+  try {
+    const pulled = await ykiRpc("yki_pull", { p_username: acct.username, p_pin: acct.pin });
+    if (!["ok", "not_found"].includes(pulled.status)) return { ok: false, status: pulled.status };
+    const before = Y.store.history.length + Y.store.levels.length;
+    if (pulled.status === "ok") {
+      Y.store = { ...Y.store, ...mergeStores(Y.store, pulled.yki || {}) };
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(Y.store)); } catch {}
+    }
+    const pushed = await ykiRpc("yki_push", { p_username: acct.username, p_pin: acct.pin, p_yki: Y.store });
+    if (!["ok", "created"].includes(pushed.status)) return { ok: false, status: pushed.status };
+    setYkiAccount({ ...acct, lastSync: Date.now() });
+    return { ok: true, status: pushed.status, added: Y.store.history.length + Y.store.levels.length - before };
+  } catch (e) {
+    return { ok: false, status: e.message === "setup" ? "setup" : "offline" };
+  } finally {
+    syncBusy = false;
+  }
+}
+
+function scheduleCloudSync() {
+  if (!ykiAccount()) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => cloudSync(), 2500);
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden" && ykiAccount()) { clearTimeout(syncTimer); cloudSync(); }
+});
+
+function syncCard(onChange) {
+  const acct = ykiAccount();
+  const status = el("p", { class: "small yki-sync-status" });
+  if (acct) {
+    const when = acct.lastSync ? new Date(acct.lastSync).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "not yet";
+    status.textContent = `✅ Linked as ${acct.username}. Last saved online: ${when}.`;
+    const now = el("button", { type: "button", class: "primary-btn", text: "↻ Sync now" });
+    now.addEventListener("click", async () => {
+      now.disabled = true; now.textContent = "Syncing…";
+      const r = await cloudSync();
+      now.disabled = false; now.textContent = "↻ Sync now";
+      if (r.ok) { toast(r.added > 0 ? `Synced ✓ ${r.added} result${r.added === 1 ? "" : "s"} from your other devices.` : "Synced ✓"); onChange(); }
+      else status.textContent = SYNC_MESSAGES[r.status] || SYNC_MESSAGES.offline;
+    });
+    return section("☁️ Saved to all my devices", [
+      status,
+      el("div", { class: "yki-actions" }, [now,
+        el("button", { type: "button", class: "ghost-btn", text: "Unlink this device", onclick: () => {
+          if (!window.confirm("Stop syncing on this device? Your practice stays here and online.")) return;
+          setYkiAccount(null); onChange();
+        } })]),
+    ]);
+  }
+  const v = vocabAccount();
+  const name = el("input", { type: "text", class: "yki-input", placeholder: "Name", maxlength: "40", autocomplete: "username", value: v ? v.username : "" });
+  const pin = el("input", { type: "password", class: "yki-input", placeholder: "4-digit PIN", inputmode: "numeric", maxlength: "4", autocomplete: "current-password", value: v ? v.pin : "" });
+  const btn = el("button", { type: "button", class: "primary-btn", text: "Link this device" });
+  btn.addEventListener("click", async () => {
+    const a = { username: name.value.trim(), pin: pin.value.trim() };
+    if (!a.username || !/^\d{4}$/.test(a.pin)) { status.textContent = SYNC_MESSAGES.invalid; return; }
+    btn.disabled = true; btn.textContent = "Linking…";
+    const r = await cloudSync(a);
+    btn.disabled = false; btn.textContent = "Link this device";
+    if (!r.ok) { status.textContent = SYNC_MESSAGES[r.status] || SYNC_MESSAGES.offline; return; }
+    toast(r.added > 0 ? `Linked ✓ Loaded ${r.added} result${r.added === 1 ? "" : "s"} from your other devices.` : "Linked ✓ Your practice now saves online.");
+    onChange();
+  });
+  status.textContent = v
+    ? "Your vocabulary app account is filled in. Tap Link to use it for YKI too."
+    : "Use the same name + PIN on every phone or computer. If you already sync the vocabulary app, use that same name + PIN.";
+  return section("☁️ Save to all my devices", [
+    status,
+    el("div", { class: "yki-sync-form" }, [name, pin, btn]),
+  ]);
+}
+
 function logResult(skill, id, score, total, extra = {}) {
   Y.store.history.push({ t: Date.now(), skill, id, score, total, ...extra });
   if (Y.store.history.length > 500) Y.store.history = Y.store.history.slice(-500);
@@ -292,6 +430,11 @@ function speakingTask(box, s, { onDone } = {}) {
   box.append(
     el("div", { class: "yki-unit-head" }, [el("strong", { class: "yki-prompt-fi" }, [s.fi, speakBtn(s.fi, { small: true })]), el("span", { class: "muted small", text: s.en })]),
     el("details", { class: "yki-phrases" }, [el("summary", { text: "💡 Words you can use" }), el("ul", {}, s.hints.map((p) => el("li", { text: p })))]),
+    s.frame ? el("details", { class: "yki-phrases yki-frame" }, [
+      el("summary", { text: "📝 Hint paragraph (fill the gaps)" }),
+      el("p", { class: "yki-text yki-frame-text", text: s.frame }),
+      el("p", { class: "muted small", text: "Say the whole paragraph out loud and fill each ___ with your own words. When it feels easy, close the hint and try without it." }),
+    ]) : null,
     el("p", { class: "muted small", text: "Think for 30 seconds, then start the timer and speak for about a minute. Answer in full sentences." }),
     t.node, recorder(), note,
     el("div", { class: "yki-actions" }, [doneBtn]),
@@ -309,6 +452,12 @@ function chatPrompt(skill, task, text) {
 // ---------- tabs ----------
 
 function renderToday(main) {
+  if (!ykiAccount() && configured()) {
+    main.append(el("div", { class: "card yki-card yki-nudge" }, [
+      el("p", { class: "small", text: "⚠️ Your practice is saved only on this device. Link a name + PIN so it's never lost." }),
+      el("button", { type: "button", class: "ghost-btn", text: "☁️ Set up sync", onclick: () => go("plan") }),
+    ]));
+  }
   const next = Y.data.dates.find((d) => daysUntil(d.date) >= 0);
   if (next) {
     const n = daysUntil(next.date);
@@ -475,6 +624,7 @@ function renderTest(main) {
 }
 
 function renderPlan(main) {
+  main.append(syncCard(() => go("plan")));
   main.append(section("🗓️ Key dates (basic level, Finnish, digital)", [
     el("ul", { class: "yki-dates" }, Y.data.dates.map((d) => {
       const n = daysUntil(d.date);
@@ -508,9 +658,9 @@ function renderPlan(main) {
       el("li", { text: `${new Date(l.t).toLocaleDateString("en-GB")}: ${Object.keys(SKILLS).map((k) => `${SKILLS[k].icon} ${l.res[k][0]}/${l.res[k][1]}`).join("  ")} → ${money(l.min)}` })))]));
   }
   main.append(section("", [
-    el("p", { class: "muted small", text: "Progress is saved only in this browser on this device." }),
+    el("p", { class: "muted small", text: ykiAccount() ? "Progress is saved on this device and online." : "Progress is saved only on this device. Link a name + PIN above to keep it safe." }),
     el("button", { type: "button", class: "ghost-btn", text: "Reset YKI progress", onclick: () => {
-      if (!window.confirm("Delete all YKI practice progress on this device?")) return;
+      if (!window.confirm(ykiAccount() ? "Delete YKI progress on this device? Your online copy comes back on the next sync. Unlink first if you want a fresh start." : "Delete all YKI practice progress on this device?")) return;
       Y.store = loadStore(); Y.store.history = []; Y.store.checks = {}; Y.store.levels = []; Y.store.drafts = {}; saveStore(); go("plan");
     } }),
   ]));
@@ -546,6 +696,11 @@ async function start() {
   Y.store = loadStore();
   const h = (location.hash || "").slice(1);
   go(TABS.some(([id]) => id === h) ? h : "today");
+  if (ykiAccount()) {
+    cloudSync().then((r) => {
+      if (r.ok && r.added > 0) { toast(`Synced ✓ ${r.added} result${r.added === 1 ? "" : "s"} from your other devices.`); go(Y.tab); }
+    });
+  }
 }
 
 // ---------- passphrase gate (same check as dashboard.html) ----------

@@ -108,12 +108,71 @@ async function linkAccount(name, pin) {
       return { ok: false, message: ACCOUNT_MESSAGES[pushed.status] || "Couldn't save. Please try again." };
     }
     setAccount({ username, pin, lastSync: new Date().toISOString() });
+    merged += await syncOral(username, pin);
     return { ok: true, created, merged };
   } catch (e) {
     console.warn("linkAccount failed", e);
     return { ok: false, message: "Couldn't reach the server. Check your internet and try again." };
   }
 }
+
+// ---------- Oral test answers (accounts.oral via oral_pull / oral_push) ----------
+// Per question, the newer edit wins (timestamps au / hu). Answers written
+// before timestamps existed count as time 0, so any dated edit beats them,
+// and an undated local answer is only kept if the server has none.
+
+function mergeOral(local, remote) {
+  const out = { answers: { ...local.answers }, hard: { ...local.hard }, au: { ...local.au }, hu: { ...local.hu } };
+  let changed = 0;
+  const r = { answers: {}, hard: {}, au: {}, hu: {}, ...(remote || {}) };
+  Object.keys(r.answers).forEach((id) => {
+    const lt = out.au[id] || 0, rt = r.au[id] || 0;
+    const localEmpty = !(out.answers[id] || "").trim();
+    if (rt > lt || (rt === lt && localEmpty && r.answers[id])) {
+      if (out.answers[id] !== r.answers[id]) changed++;
+      out.answers[id] = r.answers[id]; out.au[id] = rt;
+    }
+  });
+  Object.keys(r.hard).forEach((id) => {
+    const lt = out.hu[id] || 0, rt = r.hu[id] || 0;
+    if (rt > lt || (rt === lt && r.hard[id] && !out.hard[id])) {
+      if (!!out.hard[id] !== !!r.hard[id]) changed++;
+      out.hard[id] = r.hard[id]; out.hu[id] = rt;
+    }
+  });
+  return { data: out, changed };
+}
+
+// Returns number of questions changed on this device (0 on any failure).
+async function syncOral(username, pin) {
+  if (!syncIsConfigured() || typeof loadOral !== "function") return 0;
+  try {
+    const pulled = await rpc("oral_pull", { p_username: username, p_pin: pin });
+    if (pulled.status !== "ok") return 0;
+    const { data, changed } = mergeOral(loadOral(), pulled.oral);
+    saveOral(data, false);
+    await rpc("oral_push", { p_username: username, p_pin: pin, p_oral: data });
+    return changed;
+  } catch (e) {
+    console.warn("Oral sync skipped (run the oral part of setup.sql?):", e);
+    return 0;
+  }
+}
+
+let oralSyncTimer = null;
+function scheduleOralSync() {
+  const acct = getAccount();
+  if (!acct) return;
+  clearTimeout(oralSyncTimer);
+  oralSyncTimer = setTimeout(() => syncOral(acct.username, acct.pin), 2000);
+}
+document.addEventListener("visibilitychange", () => {
+  const acct = getAccount();
+  if (document.visibilityState === "hidden" && acct && oralSyncTimer) {
+    clearTimeout(oralSyncTimer); oralSyncTimer = null;
+    syncOral(acct.username, acct.pin);
+  }
+});
 
 // Pull + merge + push for an already-linked device. Silent on failure.
 async function syncAccount() {
@@ -122,7 +181,7 @@ async function syncAccount() {
   try {
     const pulled = await rpc("account_pull", { p_username: acct.username, p_pin: acct.pin });
     if (pulled.status !== "ok" && pulled.status !== "not_found") return { ok: false, status: pulled.status };
-    const merged = pulled.status === "ok" ? SRS.mergeIn(pulled.srs || {}) : 0;
+    let merged = pulled.status === "ok" ? SRS.mergeIn(pulled.srs || {}) : 0;
     await rpc("account_push", {
       p_username: acct.username,
       p_pin: acct.pin,
@@ -130,6 +189,7 @@ async function syncAccount() {
       p_srs: SRS.exportAll(),
     });
     setAccount({ ...acct, lastSync: new Date().toISOString() });
+    merged += await syncOral(acct.username, acct.pin);
     return { ok: true, merged };
   } catch (e) {
     console.warn("Account sync skipped:", e);

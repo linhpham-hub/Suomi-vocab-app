@@ -132,7 +132,9 @@ async function init() {
   // Linked devices: quietly pull progress made elsewhere, then refresh the view.
   if (getAccount()) {
     syncAccount().then((r) => {
-      if (r.ok && r.merged && state.view !== "session") showTab(state.view);
+      // Don't redraw under someone who is typing (e.g. an oral test answer).
+      const typing = document.activeElement && /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName);
+      if (r.ok && r.merged && state.view !== "session" && !typing) showTab(state.view);
     });
   }
 }
