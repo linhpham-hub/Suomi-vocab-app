@@ -39,8 +39,10 @@ Credit line "Created by LinhPham" is on Study and Progress. Keep it.
   `scripts/build_vocab.py` from the glossary .docx files + `hints.json`; it
   strips trailing verb-type numbers ("soittaa 1") into a `verbType` field.
   Never hand-edit vocab.json for bulk changes: regenerate it.
-- **Dialogues** (`data/conversations.json`) are ORIGINAL texts written for
-  the app around chapter 1–3 glossary words. They are not copied from the
+- **Dialogues** (`data/conversations.json`) are ORIGINAL texts that follow
+  the scenes of the book's chapter 1–5 texts (2026-12-04: all 9 covered, incl.
+  kpl 4 Minä + Vaatekaupassa, kpl 5 Meidän tavallinen päivä + Aamupalapöydässä;
+  narrator lines use who = "Kertoja"). They are not copied from the
   textbook (Suomen mestari 1, copyrighted), so don't transcribe textbook
   dialogues into the app. Markup: `[word]` = glossary word as written,
   `[form](glossary entry)` = inflected form. Every marked word must resolve

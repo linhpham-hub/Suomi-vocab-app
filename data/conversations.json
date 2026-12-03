@@ -1,81 +1,189 @@
 {
-  "_comment": "Original practice dialogues written for this app, built around the chapter 1-3 glossary words (not copied from the textbook). Markup in 'fi': [word] marks a glossary word written exactly as in the glossary; [surface](lemma) marks an inflected form, where lemma is the glossary entry. Tapping a marked word shows its meaning and pronunciation.",
+  "_comment": "Practice dialogues for the app: original texts that follow the scenes of the Suomen mestari 1 chapter 1-5 texts (same situations and key phrases, our own sentences and characters; never copied word for word). Markup in 'fi': [word] marks a glossary word written exactly as in the glossary; [surface](lemma) marks an inflected form, where lemma is the glossary entry. Tapping a marked word shows its meaning and pronunciation.",
   "conversations": [
     {
       "id": "uusi-kurssi",
       "chapter": "Chapters 1-2",
       "title": "Uusi kurssi",
-      "subtitle": "A new course: greetings, names and spelling",
+      "subtitle": "Practice for the book text “Hei ja tervetuloa!” (kpl 1): first day, greetings, spelling, course days",
       "lines": [
         {
-          "who": "Sofia",
-          "fi": "[Hei]! [Anteeksi], onko [tämä] [paikka] [vapaa]?",
-          "en": "Hi! Excuse me, is this seat free?"
-        },
-        {
           "who": "Leo",
-          "fi": "[Joo], on.",
-          "en": "Yes, it is."
+          "fi": "[Anteeksi], onko [täällä] [suomen kurssi]?",
+          "en": "Excuse me, is the Finnish course here?"
         },
         {
           "who": "Sofia",
-          "fi": "[Kiva]. [Minä] [olen](olla) Sofia.",
-          "en": "Nice. I'm Sofia."
+          "fi": "[Joo], on. [Tämä] on Suomi 1.",
+          "en": "Yes, it is. This is Finnish 1."
         },
         {
           "who": "Leo",
-          "fi": "[Minä] [olen](olla) Leo. [Hauska tutustua]!",
-          "en": "I'm Leo. Nice to meet you!"
+          "fi": "Hyvä. Onko [tämä] [paikka] [vapaa]?",
+          "en": "Good. Is this seat free?"
         },
         {
           "who": "Sofia",
-          "fi": "[Kiitos samoin]! Onko [täällä] [suomen kurssi]?",
-          "en": "Likewise! Is the Finnish course here?"
+          "fi": "On.",
+          "en": "It is."
         },
         {
           "who": "Leo",
-          "fi": "[Joo]. [Tämä] on Suomi 1.",
-          "en": "Yes. This is Finnish 1."
+          "fi": "[Kiva]. [Hei], [minä] [olen](olla) Leo. Kuka [sinä] [olet](olla)?",
+          "en": "Nice. Hi, I'm Leo. Who are you?"
+        },
+        {
+          "who": "Sofia",
+          "fi": "[Minä] [olen](olla) Sofia. [Hauska tutustua]!",
+          "en": "I'm Sofia. Nice to meet you!"
+        },
+        {
+          "who": "Leo",
+          "fi": "[Kiitos samoin]!",
+          "en": "Likewise!"
         },
         {
           "who": "Matti",
-          "fi": "[Moi](Hei! / Moi!), Leo! [Mitä kuuluu]?",
-          "en": "Hi, Leo! How are you?"
+          "fi": "[Moi](Hei! / Moi!) Sofia! [Mitä kuuluu]?",
+          "en": "Hi Sofia! How are you?"
         },
         {
-          "who": "Leo",
-          "fi": "[Terve], Matti! [Ihan hyvää, kiitos]. [Entä] sinulle?",
-          "en": "Hey, Matti! Just fine, thanks. And you?"
+          "who": "Sofia",
+          "fi": "[Terve], Matti! [Kiitos], [minulle kuuluu hyvää]. [Entä] sinulle?",
+          "en": "Hi, Matti! Thanks, I'm fine. And you?"
         },
         {
           "who": "Matti",
-          "fi": "[Minulle kuuluu hyvää].",
-          "en": "I'm fine."
+          "fi": "[Ihan hyvää, kiitos].",
+          "en": "Quite good, thanks."
+        },
+        {
+          "who": "Sofia",
+          "fi": "Leo, [tässä] on Matti.",
+          "en": "Leo, this is Matti."
+        },
+        {
+          "who": "Leo",
+          "fi": "[Hei], Matti. [Minun] [nimi] on Leo. [Hauska tutustua]!",
+          "en": "Hi, Matti. My name is Leo. Nice to meet you!"
+        },
+        {
+          "who": "Matti",
+          "fi": "[Hauska tutustua]!",
+          "en": "Nice to meet you!"
         },
         {
           "who": "Opettaja",
-          "fi": "[Hei] [ja] [tervetuloa]! [Minun] [nimi] on Liisa Virtanen. [Minä] [olen](olla) teidän [opettaja].",
-          "en": "Hi and welcome! My name is Liisa Virtanen. I'm your teacher."
+          "fi": "[Hei] ja [tervetuloa] [suomen kurssille](suomen kurssi)! [Minä] [olen](olla) teidän [opettaja]. [Minun] [nimi] on Liisa Virtanen.",
+          "en": "Hi and welcome to the Finnish course! I'm your teacher. My name is Liisa Virtanen."
         },
         {
-          "who": "Sofia",
+          "who": "Leo",
           "fi": "[Anteeksi], [miten se kirjoitetaan]?",
-          "en": "Excuse me, how is it spelled?"
+          "en": "Sorry, how is that spelled?"
         },
         {
           "who": "Opettaja",
-          "fi": "[Etunimi] on L-I-I-S-A [ja] [sukunimi] V-I-R-T-A-N-E-N.",
-          "en": "The first name is L-I-I-S-A and the last name V-I-R-T-A-N-E-N."
+          "fi": "[Etunimi] on L-I-I-S-A ja [sukunimi] V-I-R-T-A-N-E-N.",
+          "en": "The first name is L-I-I-S-A and the surname V-I-R-T-A-N-E-N."
+        },
+        {
+          "who": "Leo",
+          "fi": "Okei, [kiitos].",
+          "en": "OK, thanks."
         },
         {
           "who": "Opettaja",
-          "fi": "Kurssi on [kello] 18–20. Se [loppuu](loppua) [kello] 20.",
-          "en": "The course is at 18–20. It ends at 20."
+          "fi": "Kurssi on maanantai, keskiviikko ja torstai. Se on [kello] 18–20.",
+          "en": "The course is on Monday, Wednesday and Thursday. It's from 6 to 8 pm."
+        }
+      ]
+    },
+    {
+      "id": "mista-olet",
+      "chapter": "Chapters 1-2",
+      "title": "Mistä sinä olet kotoisin?",
+      "subtitle": "Practice for the book text “Minkämaalainen sinä olet?” (kpl 2): nationality, languages, getting home",
+      "lines": [
+        {
+          "who": "Kertoja",
+          "fi": "Kurssi [loppuu](loppua) kello 20. [Muut](muu) [opiskelijat](opiskelija) [menevät](mennä) [kotiin](koti), mutta Sofia, Leo ja Matti [menevät](mennä) kioskille.",
+          "en": "The course ends at 8 pm. The other students go home, but Sofia, Leo and Matti go to the kiosk."
+        },
+        {
+          "who": "Kertoja",
+          "fi": "Leo ja Matti [ostavat](ostaa) [jäätelöä](jäätelö). Sofia ei [osta](ostaa) [jäätelöä](jäätelö), [koska] hän [säästää] [rahaa](raha). [Sitten] he [istuvat](istua) [puistossa](puisto).",
+          "en": "Leo and Matti buy ice cream. Sofia doesn't, because she is saving money. Then they sit in the park."
         },
         {
           "who": "Sofia",
-          "fi": "[Kiitos]!",
-          "en": "Thank you!"
+          "fi": "Leo, minkämaalainen [sinä] [olet](olla)?",
+          "en": "Leo, what nationality are you?"
+        },
+        {
+          "who": "Leo",
+          "fi": "[Minä] [olen](olla) kanadalainen. [Entä] [sinä]?",
+          "en": "I'm Canadian. And you?"
+        },
+        {
+          "who": "Sofia",
+          "fi": "[Minä] [olen](olla) italialainen. Matti, [mistä] [sinä] [olet](olla) kotoisin?",
+          "en": "I'm Italian. Matti, where are you from?"
+        },
+        {
+          "who": "Matti",
+          "fi": "[Minä] [olen](olla) kotoisin Tampereelta, mutta äiti on ruotsalainen.",
+          "en": "I'm from Tampere, but my mother is Swedish."
+        },
+        {
+          "who": "Sofia",
+          "fi": "Aijaa! Mitä [kieltä](kieli) [sinä] [puhut](puhua)?",
+          "en": "Oh really! What language do you speak?"
+        },
+        {
+          "who": "Matti",
+          "fi": "[Minun] [äidinkieli] on suomi, [mutta] [puhun](puhua) [myös] [vähän] ruotsia. Leo, onko [sinun] [äidinkieli] ranska?",
+          "en": "My mother tongue is Finnish, but I also speak a little Swedish. Leo, is your mother tongue French?"
+        },
+        {
+          "who": "Leo",
+          "fi": "[Ei], [minä] [en puhu] ranskaa. Minun kotikaupungissa [puhumme](puhua) [englantia](englanti).",
+          "en": "No, I don't speak French. In my home town we speak English."
+        },
+        {
+          "who": "Matti",
+          "fi": "[Ai niin, totta]!",
+          "en": "Oh right, of course!"
+        },
+        {
+          "who": "Kertoja",
+          "fi": "[Sitten] Matti [ajaa] [autolla](auto) [kotiin](koti). Sofia ja Leo [menevät](mennä) [bussipysäkille](bussipysäkki).",
+          "en": "Then Matti drives home. Sofia and Leo go to the bus stop."
+        },
+        {
+          "who": "Leo",
+          "fi": "[Missä] [sinä] [asut](asua)?",
+          "en": "Where do you live?"
+        },
+        {
+          "who": "Sofia",
+          "fi": "[Asun](asua) Malmilla. Se on Pohjois-Helsingissä. [Menen](mennä) [kotiin](koti) [bussilla](bussi).",
+          "en": "I live in Malmi. It's in North Helsinki. I go home by bus."
+        },
+        {
+          "who": "Leo",
+          "fi": "[Minä] en asu Helsingissä [vaan](ei X vaan Y) Vantaalla. [Menen](mennä) [kotiin](koti) [ensin] junalla ja [sitten] [bussilla](bussi).",
+          "en": "I don't live in Helsinki but in Vantaa. I go home first by train and then by bus."
+        },
+        {
+          "who": "Sofia",
+          "fi": "Hei, [nyt] [minun] [bussi] [tulee](tulla)! Moi moi, nähdään huomenna!",
+          "en": "Hey, my bus is coming now! Bye, see you tomorrow!"
+        },
+        {
+          "who": "Leo",
+          "fi": "Nähdään, moikka!",
+          "en": "See you, bye!"
         }
       ]
     },
@@ -144,74 +252,6 @@
           "who": "Leo",
           "fi": "[Kiitos], Sofia! [Ensi] [kerralla](kerta) mä [maksan](maksaa).",
           "en": "Thanks, Sofia! Next time I'll pay."
-        }
-      ]
-    },
-    {
-      "id": "mista-olet",
-      "chapter": "Chapters 1-2",
-      "title": "Mistä sinä olet kotoisin?",
-      "subtitle": "In the park: countries, languages and getting home",
-      "lines": [
-        {
-          "who": "Matti",
-          "fi": "Sofia, [mistä] [sinä] [olet](olla) kotoisin?",
-          "en": "Sofia, where are you from?"
-        },
-        {
-          "who": "Sofia",
-          "fi": "[Minä] [olen](olla) kotoisin Italiasta. [Entä] [sinä]?",
-          "en": "I'm from Italy. How about you?"
-        },
-        {
-          "who": "Matti",
-          "fi": "[Minä] [olen](olla) suomalainen, [mutta] äiti on ruotsalainen.",
-          "en": "I'm Finnish, but my mother is Swedish."
-        },
-        {
-          "who": "Leo",
-          "fi": "[Minä] [olen](olla) kotoisin Kanadasta. [Minun] [äidinkieli] on [englanti].",
-          "en": "I'm from Canada. My mother tongue is English."
-        },
-        {
-          "who": "Matti",
-          "fi": "[Puhutko](puhua) [sinä] [myös] ranskaa?",
-          "en": "Do you also speak French?"
-        },
-        {
-          "who": "Leo",
-          "fi": "[Vähän]. [En puhu] ranskaa hyvin.",
-          "en": "A little. I don't speak French well."
-        },
-        {
-          "who": "Sofia",
-          "fi": "[Minun] [äidinkieli] on italia. Mitä [kieltä](kieli) [sinä] [puhut](puhua), Matti?",
-          "en": "My mother tongue is Italian. What languages do you speak, Matti?"
-        },
-        {
-          "who": "Matti",
-          "fi": "Suomea, ruotsia [ja] [englantia](englanti).",
-          "en": "Finnish, Swedish and English."
-        },
-        {
-          "who": "Sofia",
-          "fi": "[Missä] [sinä] [asut](asua), Leo?",
-          "en": "Where do you live, Leo?"
-        },
-        {
-          "who": "Leo",
-          "fi": "[Asun](asua) Helsingissä. [Menen](mennä) [kotiin](koti) [bussilla](bussi).",
-          "en": "I live in Helsinki. I go home by bus."
-        },
-        {
-          "who": "Matti",
-          "fi": "[Minä] en asu Helsingissä [vaan](ei X vaan Y) Espoossa. [Minä] [ajan](ajaa) [autolla](auto).",
-          "en": "I don't live in Helsinki but in Espoo. I drive."
-        },
-        {
-          "who": "Sofia",
-          "fi": "[Ai niin, totta]! Nähdään huomenna!",
-          "en": "Oh yeah, true! See you tomorrow!"
         }
       ]
     },
@@ -418,6 +458,303 @@
           "who": "Leo",
           "fi": "Selvä, kiitos. Hei hei!",
           "en": "OK, thanks. Bye!"
+        }
+      ]
+    },
+    {
+      "id": "mina",
+      "chapter": "Chapter 4",
+      "title": "Minä",
+      "subtitle": "Practice for the book text “Minä” (kpl 4): three people describe themselves, their family and home",
+      "lines": [
+        {
+          "who": "Mira",
+          "fi": "[Minä] [olen](olla) Mira. [Minä] [olen](olla) [naimisissa] Tomin [kanssa]. Tomi on suomalainen, ja minä [rakastan](rakastaa) häntä.",
+          "en": "I'm Mira. I'm married to Tomi. Tomi is Finnish, and I love him."
+        },
+        {
+          "who": "Mira",
+          "fi": "[Meillä on] yksi [lapsi]. Hän on [söpö] [tyttö], ja hänen nimi on Ella. Hän on viisi vuotta vanha.",
+          "en": "We have one child. She's a cute girl, and her name is Ella. She is five years old."
+        },
+        {
+          "who": "Mira",
+          "fi": "Me asumme Vantaalla, mutta Tomi on [töissä] Helsingissä. Hän on [bussikuski].",
+          "en": "We live in Vantaa, but Tomi works in Helsinki. He is a bus driver."
+        },
+        {
+          "who": "Mira",
+          "fi": "[Minulla ei ole] työtä Suomessa vielä, mutta [etsin](etsiä) työpaikkaa. Nyt olen [opiskelija] suomen kurssilla.",
+          "en": "I don't have a job in Finland yet, but I'm looking for one. Now I'm a student on the Finnish course."
+        },
+        {
+          "who": "Sam",
+          "fi": "[Minun] nimi on Sam, ja olen 34 vuotta vanha. Olen pitkä ja [hoikka](hoikka), ja [pidän](pitää) [urheilusta](urheilu).",
+          "en": "My name is Sam, and I'm 34. I'm tall and slim, and I like sport."
+        },
+        {
+          "who": "Sam",
+          "fi": "Olen [rauhallinen] ja [ehkä] vähän [ujo]. Olen [eronnut], ja nyt olen [sinkku].",
+          "en": "I'm calm and maybe a bit shy. I'm divorced, and now I'm single."
+        },
+        {
+          "who": "Sam",
+          "fi": "Minulla ei ole [perhettä](perhe) Suomessa, mutta Irlannissa minulla on iso [suku]: [pikkusisko], [isoveli], kaksi [tätiä](täti), [setä] ja kaksitoista [serkkua](serkku).",
+          "en": "I don't have family in Finland, but in Ireland I have a big family: a little sister, a big brother, two aunts, an uncle and twelve cousins."
+        },
+        {
+          "who": "Sam",
+          "fi": "Nyt olen [helsinkiläinen]. Asun pienessä asunnossa. Siinä on yksi [huone] ja [keittiö]. Pidän asunnosta, koska se on valoisa. [Talossa](talo) on kuusi [kerrosta](kerros).",
+          "en": "Now I'm a Helsinki resident. I live in a small flat. It has one room and a kitchen. I like the flat because it's bright. The building has six floors."
+        },
+        {
+          "who": "Leo",
+          "fi": "Minun nimi on Leo. Olen [puhelias](puhelias) ja [iloinen] kanadalainen. Minulla on lyhyt [tumma] tukka ja siniset silmät.",
+          "en": "My name is Leo. I'm a talkative and cheerful Canadian. I have short dark hair and blue eyes."
+        },
+        {
+          "who": "Leo",
+          "fi": "Minun [tyttöystävä] on suomalainen. Hän on opiskelija, mutta hän on myös töissä [kaupassa](kauppa). [Meillä ei ole] autoa. Me ajamme paljon [pyörällä](pyörä).",
+          "en": "My girlfriend is Finnish. She's a student, but she also works in a shop. We don't have a car. We ride our bikes a lot."
+        }
+      ]
+    },
+    {
+      "id": "vaatekauppa",
+      "chapter": "Chapter 4",
+      "title": "Vaatekaupassa",
+      "subtitle": "Practice for the book dialogue “Vaatekaupassa” (kpl 4): size, colour, fitting room, member discount (spoken Finnish)",
+      "lines": [
+        {
+          "who": "Kertoja",
+          "fi": "Sofia menee [vaatekauppaan](vaatekauppa). Hän [etsii](etsiä) [farkkutakkia](farkkutakki).",
+          "en": "Sofia goes to a clothes shop. She is looking for a jeans jacket."
+        },
+        {
+          "who": "Myyjä",
+          "fi": "Moi, [voinko auttaa]?",
+          "en": "Hi, can I help?"
+        },
+        {
+          "who": "Sofia",
+          "fi": "Kiitti, mä vaan [katselen](katsella).",
+          "en": "Thanks, I'm just looking."
+        },
+        {
+          "who": "Kertoja",
+          "fi": "Sofia [haluaa](haluta) ensin [katsella] rauhassa. [Myöhemmin] hän puhuu myyjän kanssa.",
+          "en": "Sofia wants to look around in peace first. Later she talks to the shop assistant."
+        },
+        {
+          "who": "Sofia",
+          "fi": "Anteeks, onks tästä [kokoa](koko) M?",
+          "en": "Excuse me, do you have this in size M?"
+        },
+        {
+          "who": "Myyjä",
+          "fi": "[Hetki], mä [tarkistan](tarkistaa)… Joo, on. Tässä, ole hyvä.",
+          "en": "One moment, I'll check… Yes, we do. Here you go."
+        },
+        {
+          "who": "Sofia",
+          "fi": "Kiitti! Entä onks tätä myös [harmaana](harmaa)?",
+          "en": "Thanks! And do you have this in grey too?"
+        },
+        {
+          "who": "Myyjä",
+          "fi": "Ei [valitettavasti]. Vaan [sinisenä](sininen) ja [mustana](musta).",
+          "en": "Unfortunately not. Only in blue and black."
+        },
+        {
+          "who": "Sofia",
+          "fi": "Okei. Missä [sovituskoppi] on?",
+          "en": "OK. Where is the fitting room?"
+        },
+        {
+          "who": "Myyjä",
+          "fi": "Se on tuolla [takana].",
+          "en": "It's over there at the back."
+        },
+        {
+          "who": "Sofia",
+          "fi": "Mä ottaisin tän sinisen takin.",
+          "en": "I'd like to take this blue jacket."
+        },
+        {
+          "who": "Myyjä",
+          "fi": "Okei. Onks sulla meidän klubikortti? Sillä [saa](saada) tänään 20 [prosenttia](prosentti) [alennusta](alennus).",
+          "en": "OK. Do you have our club card? With it you get 20 percent off today."
+        },
+        {
+          "who": "Sofia",
+          "fi": "Ai, ei oo. Mut ei se haittaa.",
+          "en": "Oh, I don't. But that's fine."
+        },
+        {
+          "who": "Myyjä",
+          "fi": "Selvä. [Tarvitsetko](tarvita) [muovipussia](muovipussi)?",
+          "en": "OK. Do you need a plastic bag?"
+        },
+        {
+          "who": "Sofia",
+          "fi": "Ei kiitos, mulla on [oma] [kassi].",
+          "en": "No thanks, I have my own bag."
+        },
+        {
+          "who": "Myyjä",
+          "fi": "Se on sit 59,90. Kuittia?",
+          "en": "That's 59.90 then. Receipt?"
+        },
+        {
+          "who": "Sofia",
+          "fi": "Ei tarvii, kiitti.",
+          "en": "No need, thanks."
+        },
+        {
+          "who": "Myyjä",
+          "fi": "Kiitos! Hyvää päivänjatkoa!",
+          "en": "Thank you! Have a nice day!"
+        },
+        {
+          "who": "Sofia",
+          "fi": "Kiitos, samoin! Moi!",
+          "en": "Thanks, you too! Bye!"
+        }
+      ]
+    },
+    {
+      "id": "tavallinen-paiva",
+      "chapter": "Chapter 5",
+      "title": "Meidän tavallinen päivä",
+      "subtitle": "Practice for the book text “Meidän tavallinen päivä” (kpl 5): a family's normal weekday from morning to night",
+      "lines": [
+        {
+          "who": "Anni",
+          "fi": "[Minä] [olen](olla) Anni Laine. Olen suomalainen nainen ja äiti. Minulla on mies ja kaksi lasta.",
+          "en": "I'm Anni Laine. I'm a Finnish woman and a mother. I have a husband and two children."
+        },
+        {
+          "who": "Anni",
+          "fi": "[Herään](herätä) kello 6.30, kun [herätyskello] [soi](soida). [Käyn suihkussa](käydä suihkussa) ja [puen päälle](pukea päälle).",
+          "en": "I wake up at 6.30 when the alarm clock rings. I take a shower and get dressed."
+        },
+        {
+          "who": "Anni",
+          "fi": "[Sen jälkeen] [teen](tehdä) [aamupalaa](aamupala) ja [luen](lukea) [lehteä](lehti). Kun lapset heräävät, syömme [yhdessä] [aamupalaa](aamupala).",
+          "en": "After that I make breakfast and read the paper. When the children wake up, we eat breakfast together."
+        },
+        {
+          "who": "Anni",
+          "fi": "Lapset syövät [yleensä] [muroja] ja minä [syön](syödä) [leipää](leipä). Mies ei syö aamulla [mitään](ei mitään). Hän [juo](juoda) [vain] [kahvia](kahvi).",
+          "en": "The children usually eat cereal and I eat bread. My husband doesn't eat anything in the morning. He only drinks coffee."
+        },
+        {
+          "who": "Anni",
+          "fi": "Lähden töihin kello 7.45. Olen töissä [apteekissa](apteekki). Mies on [kokki] [lounasravintolassa](lounasravintola).",
+          "en": "I leave for work at 7.45. I work at a pharmacy. My husband is a cook in a lunch restaurant."
+        },
+        {
+          "who": "Anni",
+          "fi": "Aamulla mies [kävelee](kävellä) pojan kanssa [päiväkotiin](päiväkoti). Tytär menee [kouluun](koulu) pyörällä. Tänään koulu loppuu [kahdelta].",
+          "en": "In the morning my husband walks to the daycare with our son. Our daughter goes to school by bike. Today school ends at two."
+        },
+        {
+          "who": "Anni",
+          "fi": "Koulun jälkeen tytär [pelaa](pelata) [kaverin](kaveri) kanssa [jalkapalloa](jalkapallo).",
+          "en": "After school our daughter plays football with a friend."
+        },
+        {
+          "who": "Anni",
+          "fi": "[Iltaisin] teemme [usein] [jotain] yhdessä. Tänään minä ja tytär menemme [uimahalliin](uimahalli). [Uimme](uida) yhden [tunnin](tunti).",
+          "en": "In the evenings we often do something together. Today my daughter and I go to the swimming hall. We swim for an hour."
+        },
+        {
+          "who": "Anni",
+          "fi": "Mies ja poika menevät kenkäkauppaan, koska poika [tarvitsee](tarvita) talvikengät. Hän [valitsee](valita) siniset kengät.",
+          "en": "My husband and son go to a shoe shop because our son needs winter shoes. He chooses blue shoes."
+        },
+        {
+          "who": "Anni",
+          "fi": "Kotona mies [tekee ruokaa](tehdä ruokaa). Ruoan jälkeen lapset [haluavat](haluta) [katsoa] televisiota.",
+          "en": "At home my husband cooks. After dinner the children want to watch TV."
+        },
+        {
+          "who": "Anni",
+          "fi": "Minä olen jo [väsynyt], mutta lapset eivät ole. Luemme [kirjaa](kirja) yhdessä. [Yhdeksältä] lapset [pesevät hampaat](pestä hampaat).",
+          "en": "I'm already tired, but the children aren't. We read a book together. At nine the children brush their teeth."
+        },
+        {
+          "who": "Anni",
+          "fi": "Sitten [sanomme](sanoa) “hyvää yötä”, ja lapset [menevät nukkumaan](mennä nukkumaan).",
+          "en": "Then we say “good night”, and the children go to bed."
+        }
+      ]
+    },
+    {
+      "id": "aamupala",
+      "chapter": "Chapter 5",
+      "title": "Aamupalapöydässä",
+      "subtitle": "Practice for the book dialogue “Aamupalapöydässä” (kpl 5): arranging a time to meet (spoken Finnish)",
+      "lines": [
+        {
+          "who": "Anni",
+          "fi": "Huomenta, Ronja! Nukuitsä hyvin?",
+          "en": "Morning, Ronja! Did you sleep well?"
+        },
+        {
+          "who": "Ronja",
+          "fi": "Mmm… joo.",
+          "en": "Mmm… yeah."
+        },
+        {
+          "who": "Anni",
+          "fi": "Otaksä [muroja]?",
+          "en": "Will you have some cereal?"
+        },
+        {
+          "who": "Ronja",
+          "fi": "Joo, kiitti.",
+          "en": "Yes, thanks."
+        },
+        {
+          "who": "Anni",
+          "fi": "Iskä menee illalla veljen kanssa kauppaan. Tuuksä mun kanssa uimaan?",
+          "en": "Dad is going to the shop with your brother this evening. Will you come swimming with me?"
+        },
+        {
+          "who": "Ronja",
+          "fi": "Ai tänään? Monelta?",
+          "en": "Oh, today? What time?"
+        },
+        {
+          "who": "Anni",
+          "fi": "No, käyks [vaikka](vaikka = esimerkiksi) neljältä? Mä tuun suoraan töistä.",
+          "en": "Well, does four o'clock work, for example? I'll come straight from work."
+        },
+        {
+          "who": "Ronja",
+          "fi": "Öö, en mä ehdi neljäks. Mä meen Oonan kanssa koulun jälkeen [pelaamaan](pelata) [jalkapalloa](jalkapallo). Ja sit mun täytyy syödäkin.",
+          "en": "Um, I won't make it by four. I'm going to play football with Oona after school. And then I have to eat too."
+        },
+        {
+          "who": "Anni",
+          "fi": "No sopiiks puoli kuudelta?",
+          "en": "Well, does half past five suit you?"
+        },
+        {
+          "who": "Ronja",
+          "fi": "Joo, sopii! Missä me nähdään?",
+          "en": "Yes, that works! Where shall we meet?"
+        },
+        {
+          "who": "Anni",
+          "fi": "Nähdään suoraan [uimahallilla](uimahalli).",
+          "en": "Let's meet right at the swimming hall."
+        },
+        {
+          "who": "Ronja",
+          "fi": "Okei!",
+          "en": "OK!"
         }
       ]
     }

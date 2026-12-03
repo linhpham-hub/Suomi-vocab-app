@@ -6,7 +6,7 @@
 // When offline, the last copy saved in the cache is used.
 //
 // Bump CACHE_NAME whenever the list of files below changes.
-const CACHE_NAME = "sanasto-cache-v12";
+const CACHE_NAME = "sanasto-cache-v13";
 const NETWORK_TIMEOUT_MS = 3000;
 
 const PRECACHE_URLS = [
