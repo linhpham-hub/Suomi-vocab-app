@@ -1,7 +1,50 @@
 // Words tab: the full glossary with search + chapter filter, pronunciation,
-// each word's level, and the teacher's Wordwall practice games.
+// each word's level, and the teacher's Wordwall practice games. Plus topic
+// word pages (numbers, time, calendar, weather, adjectives, colours,
+// shopping), whose render functions live in talk.js.
 
-const wordsState = { chapters: null, query: "", level: "all" };
+const wordsState = {
+  chapters: null, query: "", level: "all",
+  section: "glossary",
+  sub: { numbers: "numbers", calendar: "calendar", describe: "opposites" },
+};
+
+const WORD_SECTIONS = {
+  numbers: [["numbers", "🔢 Numbers", () => renderNumbers], ["prices", "🏷️ Prices", () => renderPrices], ["clock", "🕒 Clock", () => renderClock]],
+  calendar: [["calendar", "🍂 Seasons & months", () => renderCalendar], ["week", "📅 Week & days", () => renderWeek], ["weather", "🌦️ Weather", () => renderWeather]],
+  describe: [["opposites", "↔️ Adjectives", () => renderOpposites], ["colours", "🎨 Colours", () => renderColours]],
+  shopping: [["shopping", "🛒 Shopping", () => renderShopping]],
+};
+
+function openWords(section, sub) {
+  wordsState.section = section;
+  if (sub) wordsState.sub[section] = sub;
+  showTab("words");
+}
+
+// Top row (Glossary · Numbers & time · …) and, inside a section, a second row.
+function renderWordSections() {
+  const seg = app.querySelector('[data-role="word-sections"]');
+  seg.querySelectorAll(".segmented-btn").forEach((b) => {
+    b.classList.toggle("segmented-btn--active", b.dataset.value === wordsState.section);
+    b.addEventListener("click", () => { Speech.stop(); openWords(b.dataset.value); });
+  });
+  const subBox = app.querySelector('[data-role="word-sub"]');
+  const body = app.querySelector('[data-role="section-body"]');
+  const subs = WORD_SECTIONS[wordsState.section];
+  if (!subs) { subBox.remove(); body.remove(); return false; }
+  app.querySelector('[data-role="glossary-area"]').remove();
+  app.querySelector('[data-role="count"]').remove();
+  const cur = subs.find(([v]) => v === wordsState.sub[wordsState.section]) || subs[0];
+  if (subs.length > 1) {
+    subs.forEach(([v, label]) => subBox.appendChild(el("button", {
+      type: "button", class: "chip sub-tab" + (v === cur[0] ? " chip--active" : ""), "data-value": v, text: label,
+      onclick: () => { Speech.stop(); openWords(wordsState.section, v); },
+    })));
+  } else subBox.remove();
+  cur[2]()(body);
+  return true;
+}
 
 const LEVEL_FILTERS = [
   ["all", "All levels"],
@@ -15,6 +58,7 @@ const LEVEL_FILTERS = [
 function renderWords() {
   if (!wordsState.chapters) wordsState.chapters = new Set(state.chapters);
   app.appendChild(tpl("tpl-words"));
+  if (renderWordSections()) return;
 
   const search = app.querySelector('[data-role="search"]');
   const clear = app.querySelector('[data-role="search-clear"]');

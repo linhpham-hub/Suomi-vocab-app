@@ -6,7 +6,7 @@
 // When offline, the last copy saved in the cache is used.
 //
 // Bump CACHE_NAME whenever the list of files below changes.
-const CACHE_NAME = "sanasto-cache-v11";
+const CACHE_NAME = "sanasto-cache-v12";
 const NETWORK_TIMEOUT_MS = 3000;
 
 const PRECACHE_URLS = [
@@ -24,6 +24,7 @@ const PRECACHE_URLS = [
   "./js/words.js",
   "./js/talk.js",
   "./js/oral.js",
+  "./js/grammar.js",
   "./js/progress.js",
   "./js/app.js",
   "./js/dashboard.js",
@@ -33,6 +34,7 @@ const PRECACHE_URLS = [
   "./data/oral.json",
   "./data/links.json",
   "./data/topics.json",
+  "./data/grammar.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",

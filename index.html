@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Suomen Sanasto — Finnish Vocabulary</title>
-<meta name="description" content="Flashcards, quizzes, dialogues, numbers and oral-test practice for Finnish A1.2." />
+<meta name="description" content="Flashcards, quizzes, grammar, dialogues, numbers and oral-test practice for Finnish A1.2." />
 <meta name="author" content="LinhPham" />
 <meta name="theme-color" content="#E6EEC9" />
 <link rel="manifest" href="manifest.webmanifest" />
@@ -194,6 +194,16 @@
     <h1>📖 Words</h1>
     <p class="muted" data-role="count"></p>
   </header>
+  <div class="segmented segmented--wrap" data-role="word-sections">
+    <button type="button" class="segmented-btn" data-value="glossary">Glossary</button>
+    <button type="button" class="segmented-btn" data-value="numbers">Numbers &amp; time</button>
+    <button type="button" class="segmented-btn" data-value="calendar">Calendar &amp; weather</button>
+    <button type="button" class="segmented-btn" data-value="describe">Describe</button>
+    <button type="button" class="segmented-btn" data-value="shopping">Shopping</button>
+  </div>
+  <div class="sub-tabs" data-role="word-sub"></div>
+  <div class="talk-body" data-role="section-body"></div>
+  <div data-role="glossary-area">
   <div class="search-wrap">
     <input type="search" class="glossary-search" data-role="search" placeholder="🔍 Search Finnish or English…" autocomplete="off" aria-label="Search words" />
     <button type="button" class="search-clear" data-role="search-clear" aria-label="Clear search" hidden>×</button>
@@ -208,6 +218,7 @@
   </section>
   <div data-role="games"></div>
   <main class="glossary-body" data-role="list"></main>
+  </div>
 </template>
 
 <!-- ================= Talk tab ================= -->
@@ -215,22 +226,16 @@
   <header class="tab-header">
     <h1>💬 Talk</h1>
   </header>
-  <div class="segmented segmented--wrap" data-role="talk-sections">
-    <button type="button" class="segmented-btn" data-value="dialogues">Dialogues</button>
-    <button type="button" class="segmented-btn" data-value="numbers">Numbers &amp; €</button>
-    <button type="button" class="segmented-btn" data-value="time">Time &amp; weather</button>
-    <button type="button" class="segmented-btn" data-value="adjectives">Adjectives</button>
-    <button type="button" class="segmented-btn" data-value="questions">Questions</button>
+  <div class="segmented segmented--two" data-role="talk-sections">
+    <button type="button" class="segmented-btn" data-value="dialogues">💬 Dialogues</button>
+    <button type="button" class="segmented-btn" data-value="oral">🎤 Oral test</button>
   </div>
   <div class="sub-tabs" data-role="talk-sub"></div>
   <main class="talk-body" data-role="talk-body"></main>
 </template>
 
-<!-- ================= Oral test tab ================= -->
+<!-- ================= Talk → Oral test ================= -->
 <template id="tpl-oral">
-  <header class="tab-header">
-    <h1>🎤 Oral test</h1>
-  </header>
   <section class="card panel oral-intro">
     <p>In the oral test the teacher picks <strong>5 random questions</strong> from this list and you answer them out loud. <span class="muted">(How it's graded will be announced later.)</span></p>
     <button type="button" class="primary-btn" data-role="drill">🎲 Practise 5 random questions</button>
@@ -299,6 +304,7 @@
 <script src="js/words.js"></script>
 <script src="js/talk.js"></script>
 <script src="js/oral.js"></script>
+<script src="js/grammar.js"></script>
 <script src="js/progress.js"></script>
 <script src="js/app.js"></script>
 </body>

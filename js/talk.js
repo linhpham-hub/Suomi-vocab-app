@@ -1,34 +1,26 @@
-// Talk tab: practice dialogues (tap a glossary word to see its meaning and
-// hear it); Numbers & € (numbers, prices, clock, shopping phrases); Time &
-// weather (seasons, months, week, weather); Adjectives (opposites, colours);
-// Questions (question words, common questions).
-// Word lists for the last two live in data/topics.json.
+// Talk tab: Dialogues (tap a glossary word to see its meaning and hear it)
+// and the Oral test (oral.js). The numbers, prices, clock, shopping, calendar,
+// weather, adjectives and colour pages below are shown in the Words tab
+// (words.js → WORD_SECTIONS); the question pages in Grammar → Making questions.
+// Their word lists live in data/topics.json.
 
 const talkState = {
-  section: "dialogues",
+  section: "dialogues", // "dialogues" | "oral"
   openConv: null,
   showEnglish: false,
   numStyle: "both",
-  sub: { numbers: "numbers", time: "calendar", adjectives: "opposites", questions: "words" },
 };
 
-const TALK_SUBS = {
-  numbers: [["numbers", "🔢 Numbers"], ["prices", "🏷️ Prices"], ["clock", "🕒 Clock"], ["shopping", "🛒 Shopping"]],
-  time: [["calendar", "🍂 Seasons & months"], ["week", "📅 Week & days"], ["weather", "🌦️ Weather"]],
-  adjectives: [["opposites", "↔️ Opposites"], ["colours", "🎨 Colours"]],
-  questions: [["words", "❓ Question words"], ["common", "💬 Common questions"]],
-};
-
-function openTalk(section, sub) {
+function openTalk(section) {
   talkState.section = section;
-  if (sub) talkState.sub[section] = sub;
   talkState.openConv = null;
   showTab("talk");
 }
 
 function renderTalk() {
+  if (talkState.section === "oral" && oralState.drill) return renderOralDrill();
   app.appendChild(tpl("tpl-talk"));
-  if (talkState.section === "shopping") { talkState.section = "numbers"; talkState.sub.numbers = "shopping"; }
+  if (!["dialogues", "oral"].includes(talkState.section)) talkState.section = "dialogues";
   const seg = app.querySelector('[data-role="talk-sections"]');
   seg.querySelectorAll(".segmented-btn").forEach((b) => {
     b.classList.toggle("segmented-btn--active", b.dataset.value === talkState.section);
@@ -37,45 +29,10 @@ function renderTalk() {
       openTalk(b.dataset.value);
     });
   });
-
-  // Second row of buttons inside a section.
-  const subBox = app.querySelector('[data-role="talk-sub"]');
-  const subs = TALK_SUBS[talkState.section];
-  if (subs) {
-    const sub = talkState.sub[talkState.section];
-    subs.forEach(([v, label]) =>
-      subBox.appendChild(
-        el("button", {
-          type: "button",
-          class: "chip sub-tab" + (v === sub ? " chip--active" : ""),
-          "data-value": v,
-          text: label,
-          onclick: () => { Speech.stop(); openTalk(talkState.section, v); },
-        })
-      )
-    );
-  } else {
-    subBox.remove();
-  }
-
+  app.querySelector('[data-role="talk-sub"]').remove();
   const body = app.querySelector('[data-role="talk-body"]');
-  const sub = talkState.sub[talkState.section];
-  if (talkState.section === "numbers") {
-    if (sub === "prices") renderPrices(body);
-    else if (sub === "clock") renderClock(body);
-    else if (sub === "shopping") renderShopping(body);
-    else renderNumbers(body);
-  } else if (talkState.section === "time") {
-    if (sub === "week") renderWeek(body);
-    else if (sub === "weather") renderWeather(body);
-    else renderCalendar(body);
-  } else if (talkState.section === "adjectives") {
-    if (sub === "colours") renderColours(body);
-    else renderOpposites(body);
-  } else if (talkState.section === "questions") {
-    if (sub === "common") renderCommonQuestions(body);
-    else renderQuestionWords(body);
-  } else if (talkState.openConv) renderDialogue(body, state.conversations.find((c) => c.id === talkState.openConv));
+  if (talkState.section === "oral") renderOral(body);
+  else if (talkState.openConv) renderDialogue(body, state.conversations.find((c) => c.id === talkState.openConv));
   else renderDialogueList(body);
 }
 
@@ -377,7 +334,7 @@ function renderPrices(body) {
   }
   body.appendChild(
     el("div", { class: "link-row" }, [
-      el("button", { type: "button", class: "link-btn", text: "🛒 Shopping phrases →", onclick: () => openTalk("numbers", "shopping") }),
+      el("button", { type: "button", class: "link-btn", text: "🛒 Shopping phrases →", onclick: () => openWords("shopping") }),
     ])
   );
 }
@@ -517,7 +474,7 @@ function renderShopping(body) {
   body.appendChild(
     el("div", { class: "link-row" }, [
       kiosk ? el("button", { type: "button", class: "link-btn", text: "🍦 Practise the ice-cream kiosk dialogue →", onclick: () => { talkState.section = "dialogues"; talkState.openConv = kiosk.id; showTab("talk"); } }) : null,
-      el("button", { type: "button", class: "link-btn", text: "🏷️ Practise saying prices →", onclick: () => openTalk("numbers", "prices") }),
+      el("button", { type: "button", class: "link-btn", text: "🏷️ Practise saying prices →", onclick: () => openWords("numbers", "prices") }),
     ])
   );
 }

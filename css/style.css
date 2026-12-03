@@ -903,7 +903,7 @@ body.has-tabbar .app { padding-bottom: calc(96px + env(safe-area-inset-bottom));
 /* =====================================================================
    Per-tab colours. Each tab swaps the accent family, so the app feels
    different per section. Study keeps the original greens.
-   Study = green, Words = teal, Talk = coral, Oral test = plum,
+   Study = green, Words = teal, Talk = coral, Grammar = plum,
    Progress = amber. To change a tab's colour, edit its block below.
    ===================================================================== */
 body[data-tab="words"] {
@@ -912,7 +912,7 @@ body[data-tab="words"] {
 body[data-tab="talk"] {
   --bg: #F6EADF; --accent: #B85A40; --accent-soft: #F6D5C9; --accent-strong: #8C3F2B; --lavender: #B85A40; --lavender-soft: #F6EADF;
 }
-body[data-tab="oral"] {
+body[data-tab="grammar"] {
   --bg: #F0E6EF; --accent: #8A5A8C; --accent-soft: #E9D5EA; --accent-strong: #5C3A5E; --lavender: #8A5A8C; --lavender-soft: #F0E6EF;
 }
 body[data-tab="progress"] {
@@ -922,7 +922,7 @@ body[data-tab="progress"] {
 @media (prefers-color-scheme: dark) {
   body[data-tab="words"] { --bg: #07161A; --accent-soft: #1F4A4E; --accent-strong: #BFE3E6; --surface: #1F4A4E; --lavender-soft: #1F4A4E; --border: #35858E; }
   body[data-tab="talk"] { --bg: #1A0E0A; --accent-soft: #5A2E22; --accent-strong: #F6D5C9; --surface: #4A2A20; --lavender-soft: #5A2E22; --border: #B85A40; }
-  body[data-tab="oral"] { --bg: #150C16; --accent-soft: #4A2F4C; --accent-strong: #E9D5EA; --surface: #3E2A40; --lavender-soft: #4A2F4C; --border: #8A5A8C; }
+  body[data-tab="grammar"] { --bg: #150C16; --accent-soft: #4A2F4C; --accent-strong: #E9D5EA; --surface: #3E2A40; --lavender-soft: #4A2F4C; --border: #8A5A8C; }
   body[data-tab="progress"] { --bg: #161006; --accent-soft: #4F3B14; --accent-strong: #F3E1B8; --surface: #3F2F12; --lavender-soft: #4F3B14; --border: #9C6F1E; --gold: #F3E1B8; --gold-soft: #4F3B14; }
 }
 /* No background fade between tabs: it repainted the whole screen for every
@@ -939,13 +939,13 @@ html { background: var(--bg); }
 .tab--study::after { background: #408A71; }
 .tab--words::after { background: #35858E; }
 .tab--talk::after { background: #B85A40; }
-.tab--oral::after { background: #8A5A8C; }
+.tab--grammar::after { background: #8A5A8C; }
 .tab--progress::after { background: #9C6F1E; }
 .tab--active::after { display: none; }
 .tab--study.tab--active { background: #B0E4CC; color: #285A48; }
 .tab--words.tab--active { background: #BFE3E6; color: #1F5B61; }
 .tab--talk.tab--active { background: #F6D5C9; color: #8C3F2B; }
-.tab--oral.tab--active { background: #E9D5EA; color: #5C3A5E; }
+.tab--grammar.tab--active { background: #E9D5EA; color: #5C3A5E; }
 .tab--progress.tab--active { background: #F3E1B8; color: #6E4E14; }
 
 /* Feedback card on the Study tab: warm coral so it stands out from the greens */
@@ -1081,3 +1081,76 @@ body[data-tab="progress"] { --accent: #8C6319; }
 .qa-row .glossary-main { display: flex; flex-direction: column; gap: 3px; }
 .qa-answer { display: flex; align-items: center; flex-wrap: wrap; gap: 0 4px; font-size: 0.92rem; }
 .qa-answer-en { flex-basis: 100%; }
+
+/* ---------- Grammar tab (js/grammar.js) ---------- */
+body[data-tab="grammar"] { --accent: #6E4470; }
+@media (prefers-color-scheme: dark) { body[data-tab="grammar"] { --accent: #8A5A8C; } }
+.g-section-title { font-size: 0.95rem; margin: 18px 4px 8px; color: var(--accent-strong); }
+.g-topics { display: flex; flex-direction: column; gap: 10px; }
+.g-topic { display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; padding: 14px; border: 1px solid var(--border); cursor: pointer; font: inherit; color: inherit; }
+.g-topic:hover { border-color: var(--accent); }
+.g-topic-icon { font-size: 1.6rem; flex: 0 0 auto; }
+.g-topic-main { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.g-topic-title { font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.g-topic-fi { font-size: 0.82rem; color: var(--ink-soft); font-style: italic; }
+.g-topic-sum { font-size: 0.86rem; color: var(--ink-soft); }
+.g-exam { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); }
+.g-score { font-size: 0.72rem; font-weight: 700; white-space: nowrap; padding: 3px 8px; border-radius: 999px; flex: 0 0 auto; }
+.g-score--none { color: var(--ink-soft); border: 1px dashed var(--border); font-weight: 500; }
+.g-score--good { background: #CDEBD9; color: #1F5B3F; }
+.g-score--ok { background: #F6E7C1; color: #6E4E14; }
+.g-score--low { background: #F4DADA; color: #8C2F2F; }
+.g-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.g-actions--top { margin: 0 0 12px; }
+.g-exam-card p { margin: 4px 0; }
+.g-topic-head { align-items: center; }
+.g-topic-headtext h1 { font-size: 1.2rem; margin: 0; }
+.g-topic-headtext p { margin: 0; }
+.g-body { display: flex; flex-direction: column; gap: 12px; }
+.g-sec { border-top: 1px solid var(--border); padding-top: 8px; display: flex; flex-direction: column; gap: 12px; }
+.g-sec[open] { gap: 12px; }
+.g-sec > summary.g-h { list-style: none; cursor: pointer; font-size: 1.02rem; font-weight: 700; color: var(--accent-strong); padding: 4px 0; display: flex; justify-content: space-between; align-items: center; }
+.g-sec > summary.g-h::-webkit-details-marker { display: none; }
+.g-sec > summary.g-h::after { content: "＋"; font-weight: 400; opacity: 0.7; }
+.g-sec[open] > summary.g-h::after { content: "－"; }
+.g-sec > :not(summary) { margin-top: 10px; }
+.g-text { margin: 0; line-height: 1.55; }
+.g-tip { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); line-height: 1.5; font-size: 0.93rem; }
+.g-rule { border-left: 4px solid var(--accent); padding: 2px 0 2px 12px; }
+.g-rule-title { margin: 0 0 4px; font-weight: 700; }
+.g-rule ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; line-height: 1.5; }
+.g-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.g-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.g-table th { text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); padding: 6px 8px; border-bottom: 2px solid var(--border); white-space: nowrap; }
+.g-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.g-table td.g-nw { white-space: nowrap; }
+.g-table td .speak-btn { margin-left: 2px; vertical-align: middle; }
+.g-table tr td:first-child { font-weight: 600; }
+.g-examples { display: flex; flex-direction: column; gap: 8px; }
+.g-ex { display: flex; flex-direction: column; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
+.g-ex-fi { font-weight: 600; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.g-ex-en { font-size: 0.86rem; color: var(--ink-soft); }
+.g-wordlist summary { cursor: pointer; font-weight: 600; }
+.g-verbs .select { width: 100%; margin-bottom: 8px; }
+.g-component .section-intro { margin-top: 0; }
+.g-bottom-btn { width: 100%; margin-top: 4px; }
+.g-q { display: flex; flex-direction: column; gap: 12px; }
+.g-q-text { font-size: 1.15rem; font-weight: 600; margin: 0; }
+.g-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 420px) { .g-opts { grid-template-columns: 1fr; } }
+.g-input { width: 100%; }
+.g-keys { display: flex; gap: 6px; }
+.g-key { min-width: 44px; font-size: 1.05rem; }
+.g-fb { padding: 10px 12px; border-radius: 12px; }
+.g-fb p { margin: 2px 0; }
+.g-fb--right { background: #CDEBD9; color: #1F5B3F; }
+.g-fb--half { background: #F6E7C1; color: #6E4E14; }
+.g-fb--wrong { background: #F4DADA; color: #8C2F2F; }
+.g-fb-verdict { font-weight: 700; }
+.g-result { text-align: center; }
+.g-result h1 { font-size: 2.6rem; margin: 4px 0; color: var(--accent-strong); }
+.g-result .g-actions { justify-content: center; }
+.g-review { display: flex; flex-direction: column; gap: 10px; }
+.g-review-item { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.g-review-item p { margin: 2px 0; }
+.g-wrong { text-decoration: line-through; color: var(--ink-soft); }

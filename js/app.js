@@ -1,6 +1,6 @@
 // Suomen Sanasto -- main app: data loading, tab navigation, the Study tab and
 // the study sessions (Focus / Flashcards / Quiz / Write). Other tabs live in
-// words.js, talk.js, oral.js and progress.js. Plain DOM, no build step.
+// words.js, talk.js, oral.js, grammar.js and progress.js. Plain DOM, no build step.
 
 const APP_VERSION = "2026-09-27";
 const WHATS_NEW = [
@@ -93,13 +93,14 @@ async function loadJson(path, fallback) {
 }
 
 async function init() {
-  const [vocab, conv, phrases, oral, links, topics] = await Promise.all([
+  const [vocab, conv, phrases, oral, links, topics, grammar] = await Promise.all([
     loadJson("data/vocab.json", { chapters: [], words: [] }),
     loadJson("data/conversations.json", { conversations: [] }),
     loadJson("data/phrases.json", { shopping: [] }),
     loadJson("data/oral.json", { questions: [] }),
     loadJson("data/links.json", { glossary: [], prices: [], oral: [] }),
     loadJson("data/topics.json", {}),
+    loadJson("data/grammar.json", { topics: [], verbs: [] }),
   ]);
   state.words = vocab.words;
   state.chapters = vocab.chapters;
@@ -109,6 +110,7 @@ async function init() {
   state.oral = oral.questions || [];
   state.links = { glossary: [], prices: [], oral: [], weather: [], calendar: [], ...links };
   state.topics = topics || {};
+  state.grammar = grammar || { topics: [], verbs: [] };
 
   const prefs = loadPrefs();
   if (prefs && Array.isArray(prefs.selectedChapters)) {
@@ -145,15 +147,21 @@ const TABS = [
   { id: "study", icon: "📚", label: "Study", render: () => renderStudy() },
   { id: "words", icon: "📖", label: "Words", render: () => renderWords() },
   { id: "talk", icon: "💬", label: "Talk", render: () => renderTalk() },
-  { id: "oral", icon: "🎤", label: "Oral test", render: () => renderOral() },
+  { id: "grammar", icon: "📐", label: "Grammar", render: () => renderGrammar() },
   { id: "progress", icon: "📊", label: "Progress", render: () => renderProgress() },
 ];
 
 // Same values as the body[data-tab] blocks at the end of css/style.css.
-const TAB_BG = { study: "#E6EEC9", words: "#E1EFEE", talk: "#F6EADF", oral: "#F0E6EF", progress: "#F5EDD9" };
-const TAB_BG_DARK = { study: "#091413", words: "#07161A", talk: "#1A0E0A", oral: "#150C16", progress: "#161006" };
+const TAB_BG = { study: "#E6EEC9", words: "#E1EFEE", talk: "#F6EADF", grammar: "#F0E6EF", progress: "#F5EDD9" };
+const TAB_BG_DARK = { study: "#091413", words: "#07161A", talk: "#1A0E0A", grammar: "#150C16", progress: "#161006" };
 
 function currentTabId() {
+  // Old bookmarks / installed shortcuts: the Oral test now lives in Talk.
+  if (/^#\/oral\b/.test(location.hash)) {
+    talkState.section = "oral";
+    history.replaceState(null, "", "#/talk");
+    return "talk";
+  }
   const m = location.hash.match(/^#\/([\w-]+)/);
   return m && TABS.some((t) => t.id === m[1]) ? m[1] : "study";
 }
@@ -199,6 +207,15 @@ function renderTabBar(activeId) {
         class: `tab tab--${t.id}` + (t.id === activeId ? " tab--active" : ""),
         "aria-current": t.id === activeId ? "page" : false,
         html: `<span class="tab-icon" aria-hidden="true">${t.icon}</span><span class="tab-label">${t.label}</span>`,
+        // Tapping the tab you're already on goes back to its start page
+        // (e.g. from a grammar topic to the topic list).
+        onclick: (e) => {
+          if (t.id !== state.view) return;
+          e.preventDefault();
+          if (t.id === "grammar") { grammarState.topic = null; grammarState.quiz = null; }
+          if (t.id === "talk") { talkState.openConv = null; oralState.drill = null; }
+          showTab(t.id);
+        },
       })
     );
   });

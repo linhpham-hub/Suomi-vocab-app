@@ -19,9 +19,11 @@ function saveOral(data, sync = true) {
   if (sync && typeof scheduleOralSync === "function") scheduleOralSync();
 }
 
-function renderOral() {
+// Drawn inside the Talk tab (Talk → Oral test). The random-5 drill replaces
+// the Talk page while it runs (renderTalk calls renderOralDrill directly).
+function renderOral(container = app) {
   if (oralState.drill) return renderOralDrill();
-  app.appendChild(tpl("tpl-oral"));
+  container.appendChild(tpl("tpl-oral"));
   const data = loadOral();
   const hardCount = Object.keys(data.hard).filter((k) => data.hard[k]).length;
 
@@ -35,8 +37,8 @@ function renderOral() {
   const eng = app.querySelector('[data-role="toggle-english"]');
   spk.checked = oralState.showSpoken;
   eng.checked = oralState.showEnglish;
-  spk.addEventListener("change", () => { oralState.showSpoken = spk.checked; showTab("oral"); });
-  eng.addEventListener("change", () => { oralState.showEnglish = eng.checked; showTab("oral"); });
+  spk.addEventListener("change", () => { oralState.showSpoken = spk.checked; showTab("talk"); });
+  eng.addEventListener("change", () => { oralState.showEnglish = eng.checked; showTab("talk"); });
 
   const list = app.querySelector('[data-role="questions"]');
   state.oral.forEach((q) => list.appendChild(oralCard(q, data)));
@@ -95,7 +97,7 @@ function oralCard(q, data, { drill = false } = {}) {
       saveOral(d);
       star.textContent = d.hard[q.id] ? "⭐" : "☆";
       star.classList.toggle("star-btn--on", !!d.hard[q.id]);
-      if (!drill && state.view === "oral") {
+      if (!drill && state.view === "talk" && talkState.section === "oral") {
         const n = Object.values(d.hard).filter(Boolean).length;
         const hb = app.querySelector('[data-role="drill-hard"]');
         if (hb) { hb.hidden = !n; hb.textContent = `⭐ Practise my hard ones (${n})`; }
@@ -130,7 +132,7 @@ function startOralDrill(onlyHard = false) {
   const picks = shuffle([...pool]).slice(0, 5);
   if (!picks.length) return;
   oralState.drill = { picks, index: 0, onlyHard };
-  showTab("oral");
+  showTab("talk");
 }
 
 function renderOralDrill() {
@@ -157,18 +159,18 @@ function renderOralDrill() {
     onclick: () => {
       if (d.index + 1 < d.picks.length) {
         d.index++;
-        showTab("oral");
+        showTab("talk");
       } else {
         oralState.drill = null;
         toast("Hyvää työtä! 5 questions done. ⭐ the hard ones to practise them again.", 4000);
-        showTab("oral");
+        showTab("talk");
       }
     },
   });
 
   app.append(
     el("header", { class: "session-header" }, [
-      el("button", { type: "button", class: "icon-btn", "aria-label": "Stop practice", text: "←", onclick: () => { oralState.drill = null; showTab("oral"); } }),
+      el("button", { type: "button", class: "icon-btn", "aria-label": "Stop practice", text: "←", onclick: () => { oralState.drill = null; showTab("talk"); } }),
       el("div", { class: "session-progress" }, [
         el("div", { class: "session-progress-bar" }, [el("div", { class: "session-progress-fill", style: `width:${Math.round((d.index / d.picks.length) * 100)}%` })]),
         el("span", { class: "session-progress-label", text: `Question ${d.index + 1} / ${d.picks.length}${d.onlyHard ? " · ⭐ hard ones" : ""}` }),
