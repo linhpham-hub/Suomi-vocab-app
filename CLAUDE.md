@@ -20,8 +20,9 @@ Chloe's Metropolia Finnish A1.2 course, shared with classmates. Five tabs
   slides; the 6 in Sari's final summary (Yhteenveto, lesson 27) are marked
   📌 exam. Topic page = explanation, tables, examples with 🔊, teacher's
   Wordwall links, practice quiz (10 q). "Exam mix" = 20 q across the exam
-  topics. Best scores per topic in localStorage (`finVocabGrammar.v1`, not
-  synced yet).
+  topics. Best scores per topic in localStorage (`finVocabGrammar.v1`), synced
+  for PIN-linked learners via `accounts.grammar` / `grammar_pull` /
+  `grammar_push` (best = max across devices, last = newest attempt).
 - Progress (New/Learning/Mastered lists, device sync, voice, feedback).
 Credit line "Created by LinhPham" is on Study and Progress. Keep it.
 

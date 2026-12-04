@@ -109,6 +109,7 @@ async function linkAccount(name, pin) {
     }
     setAccount({ username, pin, lastSync: new Date().toISOString() });
     merged += await syncOral(username, pin);
+    merged += await syncGrammar(username, pin);
     return { ok: true, created, merged };
   } catch (e) {
     console.warn("linkAccount failed", e);
@@ -159,6 +160,44 @@ async function syncOral(username, pin) {
   }
 }
 
+// ---------- Grammar scores (accounts.grammar via grammar_pull / grammar_push) ----------
+// Per topic: best = highest on any device; last/t = the most recent attempt.
+
+function mergeGrammar(local, remote) {
+  const out = { ...local };
+  let changed = 0;
+  Object.entries(remote || {}).forEach(([id, r]) => {
+    const l = out[id];
+    if (!r || typeof r !== "object") return;
+    const best = Math.max((l && l.best) || 0, r.best || 0);
+    const newer = !l || (r.t || 0) > (l.t || 0);
+    const next = { best, last: newer ? r.last : l.last, t: newer ? r.t : l.t };
+    if (!l || l.best !== next.best || l.last !== next.last || l.t !== next.t) changed++;
+    out[id] = next;
+  });
+  return { data: out, changed };
+}
+
+async function syncGrammar(username, pin) {
+  if (!syncIsConfigured() || typeof loadGrammarScores !== "function") return 0;
+  try {
+    const pulled = await rpc("grammar_pull", { p_username: username, p_pin: pin });
+    if (pulled.status !== "ok") return 0;
+    const { data, changed } = mergeGrammar(loadGrammarScores(), pulled.grammar);
+    try { localStorage.setItem(GRAMMAR_KEY, JSON.stringify(data)); } catch {}
+    await rpc("grammar_push", { p_username: username, p_pin: pin, p_grammar: data });
+    return changed;
+  } catch (e) {
+    console.warn("Grammar sync skipped (run the grammar part of setup.sql?):", e);
+    return 0;
+  }
+}
+
+function syncGrammarSoon() {
+  const acct = getAccount();
+  if (acct) syncGrammar(acct.username, acct.pin);
+}
+
 let oralSyncTimer = null;
 function scheduleOralSync() {
   const acct = getAccount();
@@ -190,6 +229,7 @@ async function syncAccount() {
     });
     setAccount({ ...acct, lastSync: new Date().toISOString() });
     merged += await syncOral(acct.username, acct.pin);
+    merged += await syncGrammar(acct.username, acct.pin);
     return { ok: true, merged };
   } catch (e) {
     console.warn("Account sync skipped:", e);

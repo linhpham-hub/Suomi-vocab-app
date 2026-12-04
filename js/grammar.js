@@ -2,7 +2,7 @@
 // scripts/build_grammar.py). Topic list → topic page (explanation, tables,
 // examples with 🔊, teacher's Wordwall links) → practice quiz. "Exam mix"
 // draws from the topics in the teacher's final summary. Best scores are kept
-// on this device (finVocabGrammar.v1).
+// on this device (finVocabGrammar.v1) and synced with name + PIN (sync.js).
 
 const GRAMMAR_KEY = "finVocabGrammar.v1"; // { [topicId|"exam"]: { best, last, t } }
 const grammarState = { topic: null, quiz: null, verb: "puhua" };
@@ -17,6 +17,7 @@ function saveGrammarScore(id, pct) {
   const prev = all[id] || {};
   all[id] = { best: Math.max(prev.best || 0, pct), last: pct, t: Date.now() };
   try { localStorage.setItem(GRAMMAR_KEY, JSON.stringify(all)); } catch {}
+  if (typeof syncGrammarSoon === "function") syncGrammarSoon(); // name + PIN sync (sync.js)
 }
 
 function grammarTopic(id) {

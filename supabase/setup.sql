@@ -326,3 +326,52 @@ revoke all on function oral_pull(text, text) from public;
 revoke all on function oral_push(text, text, jsonb) from public;
 grant execute on function oral_pull(text, text) to anon;
 grant execute on function oral_push(text, text, jsonb) to anon;
+
+-- ---------------------------------------------------------------------------
+-- Grammar tab scores sync (added 2026-12-05): best/last score per grammar
+-- topic, under the same name + PIN account. Separate column; safe to re-run.
+-- ---------------------------------------------------------------------------
+alter table accounts add column if not exists grammar jsonb not null default '{}'::jsonb;
+
+create or replace function grammar_pull(p_username text, p_pin text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  status text := account_check(p_username, p_pin);
+  rec accounts%rowtype;
+begin
+  if status <> 'ok' then
+    return jsonb_build_object('status', status);
+  end if;
+  select * into rec from accounts where username = lower(trim(p_username));
+  return jsonb_build_object('status', 'ok', 'grammar', rec.grammar);
+end;
+$$;
+
+create or replace function grammar_push(p_username text, p_pin text, p_grammar jsonb)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  status text := account_check(p_username, p_pin);
+begin
+  if p_grammar is null or jsonb_typeof(p_grammar) <> 'object' or pg_column_size(p_grammar) > 50000 then
+    return jsonb_build_object('status', 'invalid');
+  end if;
+  if status <> 'ok' then
+    return jsonb_build_object('status', status);
+  end if;
+  update accounts set grammar = p_grammar, updated_at = now() where username = lower(trim(p_username));
+  return jsonb_build_object('status', 'ok');
+end;
+$$;
+
+revoke all on function grammar_pull(text, text) from public;
+revoke all on function grammar_push(text, text, jsonb) from public;
+grant execute on function grammar_pull(text, text) to anon;
+grant execute on function grammar_push(text, text, jsonb) to anon;

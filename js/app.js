@@ -2,14 +2,9 @@
 // the study sessions (Focus / Flashcards / Quiz / Write). Other tabs live in
 // words.js, talk.js, oral.js, grammar.js and progress.js. Plain DOM, no build step.
 
-const APP_VERSION = "2026-09-27";
+const APP_VERSION = "2026-12-04";
 const WHATS_NEW = [
-  "🌙 Dark mode is easier to read",
-  "💡 EN → FI hints now show letters, like j _ _ t _ _ ö",
-  "📊 Progress shows the same New / Learning / Mastered numbers as Study: tap one to see those words",
-  "🕒 Talk: clock, seasons & months, days of the week, weather, adjectives (from the book, s. 60–62) and colours",
-  "🔊 Pick your voice in Progress → Voice (on-device voices start instantly)",
-  "📖 Words tab: Finnish on the left, English on the right",
+  "📐 New Grammar tab: all course topics with tables, examples and practice, plus a 20-question Exam mix",
 ];
 
 const PREFS_KEY = "finVocabPrefs.v1";
